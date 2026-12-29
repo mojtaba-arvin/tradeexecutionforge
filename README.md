@@ -1,4 +1,29 @@
-# GitHub Repository Bootstrap
+# TradeExecutionForge
+
+**Status: candidate — product readiness is deferred.**
+
+TradeExecutionForge is a proposed foreign-trade conversation and order-preparation workspace for exporter/importer teams. The intended workflow is to understand multilingual buyer/supplier correspondence, draft policy-aware replies, coordinate negotiation and follow-up, compare supplier offers, and prepare commercial information for human-approved pro forma invoices and orders.
+
+This repository is a prepared engineering foundation only. It does not currently process trade correspondence, compare live offers, prepare verified commercial documents, screen counterparties, or route orders. No exporter/importer pilot, channel permissions, company policy corpus, price-floor source, or production integration is connected.
+
+## Product readiness boundary
+
+Product implementation remains deferred until the project has:
+- A named accountable owner and validated exporter/importer workflows, first product category, target market, and language pair.
+- Explicit communication-channel permissions, consent, data rights, retention/deletion, tenant isolation, and secure handling of commercial correspondence and attachments.
+- Authoritative company policies, pricing/price floors, approved supplier records, and source provenance.
+- A commercial approval matrix for quotations, negotiation positions, pro forma invoices, purchase orders, and binding offers.
+- Jurisdiction-appropriate sanctions, export-control, customs, restricted-party, and trade-compliance screening boundaries with qualified human review.
+- Clear separation between draft suggestions and approved communications or actions; no autonomous binding offers, transaction closure, brokerage, or independent order routing.
+- Audit trails for source messages, extracted facts, document versions, approvals, and actions.
+- Permissioned evaluation fixtures, multilingual quality tests, commercial-document validation, security tests, and measurable pilot outcomes.
+- Evidence of non-overlap with connector, speech, language, governance, AI-evaluation, and financial-normalization capabilities, plus an approved distribution/support/naming strategy.
+
+**Naming status:** TradeExecutionForge is provisional and not legally or commercially cleared.
+
+Do not use this repository to make binding offers, execute trades, move funds, or provide legal/export-control advice. No transaction execution, compliance screening accuracy, or commercial outcome is implemented or verified.
+
+---
 
 [GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
 
