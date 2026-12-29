@@ -1,131 +1,121 @@
-# Project Positioning and Repository Metadata
+# TradeExecutionForge — Project Positioning and Repository Metadata
 
-This document records the evidence-based product description and public discovery metadata for GitHub Repository Bootstrap. It is intended to keep the README, GitHub repository About section, talks, and release descriptions consistent.
+This document records the proposed product position and public discovery metadata for TradeExecutionForge. Keep it aligned with the [README](../README.md) and [product-readiness decision](PRODUCT-READINESS.md).
 
 ## One-sentence description
 
-GitHub Repository Bootstrap is a GitHub-native foundation for creating and adopting repositories, safely evolving shared engineering standards, and coordinating recoverable agent work through repository-owned state and a single canonical workflow writer.
+TradeExecutionForge is a proposed foreign-trade conversation and order-preparation workspace for exporter/importer teams, combining multilingual correspondence context, policy-aware draft replies, negotiation/follow-up coordination, supplier-offer comparison, and human-approved commercial-document preparation.
 
-## The problem
+**Maturity:** candidate concept; product implementation and release are deferred. The repository is an engineering foundation, not a functioning trade-execution or brokerage service.
 
-A repository template is effective at project creation, but it does not by itself solve the ongoing maintenance of shared engineering practices.
+**Naming status:** TradeExecutionForge is provisional and not legally or commercially cleared. Naming clearance is a readiness gate.
 
-Teams and individual maintainers commonly face three related problems:
+## The problem space
 
-1. Repeating the same baseline setup across repositories creates maintenance drift.
-2. Blindly synchronizing template files can overwrite destination-specific work or governance.
-3. Moving all lifecycle decisions into a central service can create operational coupling and a new control-plane dependency.
-4. Agent work is fragile across crashes, lost context, and concurrent runs; external managers and state stores solve this by taking repository ownership away from the destination.
+Exporter/importer teams may need to interpret multilingual buyer and supplier correspondence, apply company policy to negotiation context, compare offers, and prepare commercial documents. These workflows can involve sensitive data, jurisdiction-specific compliance, and legally consequential commitments.
 
-Bootstrap addresses shared-baseline maintenance and agent-work recovery while preserving destination ownership and autonomy.
+A useful workspace would organize information and prepare drafts while preserving source provenance and explicit human approval. It must not convert generated text into binding offers, invoices, orders, or transaction actions without the required authority.
 
-## What the project provides
+The first product category, target market, buyer, language pair, and validated workflow remain undecided.
 
-### Initialize new repositories
+## Proposed capability
 
-A new repository can be created from the GitHub template and then initialized through a destination-owned workflow. Initialization is proposed as a pull request and requires destination-side review. GitHub template creation does not copy repository settings, secrets, permissions, or Actions configuration; those remain explicit destination setup and verification tasks.
+Subject to evidence and governance, the concept may support:
+- Understanding multilingual buyer/supplier correspondence and attachments.
+- Drafting policy-aware replies for human review.
+- Coordinating negotiation context, follow-up, and handoffs.
+- Comparing supplier offers against approved company requirements.
+- Preparing pro forma invoices and order information for authorized human approval.
 
-### Adopt existing repositories
+These are candidate workflow areas, not shipped capabilities. Company policy, price floors, supplier records, and source facts must be authoritative and traceable before they can support recommendations.
 
-An existing project does not need to be recreated. Adoption observes a bounded set of relevant paths at an exact destination commit, produces a read-only plan, classifies ownership, and proposes compatible Bootstrap capabilities and a destination manifest through a reviewable pull request. Project-specific files are preserved; ambiguous collisions fail closed.
+## Commercial authority and compliance
 
-### Update shared capabilities
+All binding offers, invoices, orders, and transaction actions remain human-approved. Draft suggestions must remain distinct from approved communications and executed actions.
 
-Adopters can select an immutable Bootstrap source commit. The updater compares only explicitly `bootstrap-managed` paths, uses recorded content digests to detect local drift, and creates a destination pull request for eligible changes. It does not silently synchronize every repository, delete removed files, overwrite local edits, write directly to the default branch, or merge/enable Auto-merge as part of Apply. After exact PR read-back, the invoking agent may enable Auto-merge separately when all destination-required gates remain enforced.
+Sanctions, export-control, customs, restricted-party, and trade-compliance screening require jurisdiction-appropriate boundaries and qualified human review. The product must not provide legal or export-control advice or imply that a generated screen establishes compliance.
 
-## Core engineering ideas
+## Channel permissions and data governance
 
-- **Ownership-aware updates:** `bootstrap-managed`, `repository-owned`, `owner-managed`, and `externally-managed` paths have distinct authority boundaries.
-- **Immutable provenance:** source revisions and destination base commits are pinned so a plan has a reproducible input state.
-- **Digest-based drift detection:** existing content is compared with recorded and expected digests; unexpected local changes become conflicts.
-- **Preview/apply separation:** planning is read-only; apply is bound to the exact destination base, plan digest, and idempotency key.
-- **Concurrency and retry safety:** stale destination state is rejected; retries reuse only matching work rather than overwriting divergent branches.
-- **Pull-request governance:** destination CI and maintainers retain final acceptance and merge authority.
-- **Read-back verification:** the resulting PR head, changed paths, file modes, and content digests are checked before completion is claimed.
-- **Decoupled components:** Bootstrap owns its public baseline and update contract; Gateway can provide authorized orchestration; the destination owns its application, settings, credentials, and final decisions.
-- **Repository-native recovery:** one dedicated open Issue stores the compact Pending Work index; one destination-owned event workflow is its canonical writer; agents read and resume rather than publish state.
-- **Serialized writer and atomic claims:** GitHub Actions concurrency control serializes snapshot publication; deterministic Issue refs use GitHub's atomic create-ref operation to converge concurrent claims.
-- **Rebuild, do not replay:** each refresh reconstructs the snapshot from current GitHub Issues, PRs, and branches. Partial coverage is explicit and never interpreted as proof of absence.
-- **Fail-closed relationships:** ambiguous or unknown links between Issues, branches, and PRs require inspection; stale/orphaned work is not automatically deleted or overwritten.
+Communication-channel access requires explicit authorization and consent where applicable. Commercial correspondence, attachments, pricing, supplier information, and customer data require documented rights, tenant isolation, least-privilege access, retention/deletion, export, and audit controls.
+
+A future system must preserve source-message provenance, extracted facts, document versions, approvals, and the actor responsible for every consequential action.
 
 ## Intended audience
 
-- Senior and Staff engineers maintaining multiple repositories.
-- Tech leads responsible for consistent engineering practices across projects.
-- Platform and developer-experience engineers building lightweight, GitHub-native paved roads.
-- Teams introducing repository-aware AI coding agents and reusable Agent Skills under explicit governance.
+Candidate users may include exporters, importers, trade operations teams, and commercial staff. These are exploratory audiences, not confirmed customers or validated buyers.
 
-The project is especially relevant when maintainers want reusable standards but cannot accept destructive template synchronization or mandatory centralized runtime infrastructure.
+The target industry, product category, market, language pair, channel mix, and first measurable workflow require direct validation.
 
-## Relationship to current engineering trends
+## What TradeExecutionForge is not
 
-Bootstrap has meaningful overlap with several established areas, but should not be described as a complete product in each category:
+- Not an autonomous trading, brokerage, or transaction-execution service.
+- Not an authority to make binding offers, move funds, or close transactions.
+- Not a replacement for qualified trade-compliance or legal review.
+- Not a guarantee of sanctions/export-control screening accuracy.
+- Not an approved commercial-document or order-routing service.
+- Not a confirmed production integration or validated commercial outcome.
+- Not a finalized or cleared product brand.
 
-| Area | Relationship | Accurate claim |
-|---|---|---|
-| Platform Engineering | Provides reusable repository capabilities and a lightweight paved-road foundation. | A GitHub-native building block for platform engineering, not a complete Internal Developer Platform. |
-| Golden Paths | Packages repeatable repository conventions, workflows, and engineering guidance. | Supports reusable, adaptable engineering paths without forcing every repository to be identical. |
-| Developer Experience | Reduces repeated setup and makes shared practices discoverable and maintainable. | Improves repository onboarding and baseline maintenance. |
-| GitOps / change governance | Uses versioned inputs, declarative ownership metadata, reviewable pull requests, and verification. | Applies Git-based change-control ideas to shared repository files; it is not a general infrastructure reconciler. |
-| Agentic / AI-assisted engineering | Publishes discoverable Agent Skills and repository guidance with explicit triggers and authority boundaries, plus a repository-local recovery index for in-progress work. | Makes repository workflows more agent-operable and recoverable; it is not an autonomous agent runtime or general-purpose multi-agent scheduler. |
+## Readiness gates
 
-Use these connections to explain the engineering context, not as unsupported claims of category leadership or market adoption.
+Implementation remains **DEFER** until:
+1. A named accountable owner and validated exporter/importer workflows, first product category, target market, and language pair.
+2. Channel permissions/consent, data rights, retention/deletion, tenant isolation, and secure handling of correspondence/attachments.
+3. Authoritative company policies, price floors, approved suppliers, and provenance.
+4. Approval matrix for quotations, negotiation, pro forma invoices, purchase orders, and binding offers.
+5. Jurisdiction-specific sanctions, export-control, customs, restricted-party, and trade-compliance boundaries with qualified human review.
+6. Separation of draft suggestions from approved communication/action; no autonomous binding offers, transaction closure, brokerage, or independent order routing.
+7. Audit trails for source messages, extracted facts, document versions, approvals, and actions.
+8. Permissioned multilingual fixtures, commercial-document validation, security tests, and measurable pilot outcomes.
+9. Non-overlap analysis, approved distribution/support model, and naming clearance.
 
-## What Bootstrap is not
+## Deferred decisions
 
-- Not a repository fleet manager, inventory dashboard, or continuous drift-monitoring service.
-- Not an external control plane, hosted state server, external queue, or central database for Pending Work. The writer queue is GitHub Actions concurrency; the state record is a GitHub Issue in the destination repository.
-- Not a transactional event ledger or strongly consistent task database; the recovery index is eventually consistent and explicitly records incomplete coverage.
-- Not a general-purpose repository lifecycle manager.
-- Not a mechanism for forcing every adopter to the same version or automatically rolling out changes.
-- Not a replacement for destination CI, branch protection, code review, or maintainer judgment.
-- Not a complete Internal Developer Platform or autonomous AI-agent runtime.
+Do not infer the following from the repository name or engineering scaffold:
+- Primary buyer, product category, target market, and language pair.
+- Supported channels and consent/authorization model.
+- Canonical company policy and price-floor sources.
+- Supplier qualification, offer comparison, and commercial approval semantics.
+- Jurisdiction and scope of sanctions/export-control screening.
+- Document formats, transaction boundaries, and audit requirements.
+- Distribution, support, and final brand.
 
 ## Recommended GitHub About metadata
 
 ### Description
 
-Use this concise description in the repository About field:
+Proposed description:
 
-> GitHub-native repository standards and agent work recovery: one repo-local state Issue, one canonical workflow writer, no external state plane.
+> Multilingual trade correspondence and commercial-document preparation workspace concept with human-approved actions.
+
+This describes the proposed scope only; it must not imply that trade or order workflows are implemented.
 
 ### Website
 
-Do not set a separate Website URL until the project has a dedicated documentation site or maintained demo. The README and architecture documents already provide the canonical project entry points; linking the repository back to itself adds little value.
+Do not set a separate website until a dedicated, maintained product documentation site or demo exists.
 
 ### Topics
 
-Recommended initial topics, ordered by relevance:
+Suggested topics after product and naming validation:
+- `international-trade`
+- `trade-operations`
+- `multilingual-workflows`
+- `supplier-management`
+- `commercial-documents`
+- `negotiation-support`
+- `human-in-the-loop`
 
-- `github-template`
-- `repository-template`
-- `platform-engineering`
-- `developer-experience`
-- `repository-governance`
-- `engineering-standards`
-- `github-actions`
-- `automation`
-- `agent-skills`
-- `ai-agents`
-- `agent-coordination`
-- `agent-recovery`
-
-Keep the topic set focused. Revisit it when the public feature set changes; do not add unrelated popular topics merely to chase search traffic.
+Avoid tags implying autonomous trading, brokerage, or certified trade-compliance screening.
 
 ## Public messaging
 
-### Short
+**Short:** A proposed workspace for multilingual trade correspondence and human-approved commercial preparation.
 
-Repository-native engineering standards and recoverable agent work—without an external control plane.
+**Medium:** TradeExecutionForge explores policy-aware draft replies, negotiation follow-up, supplier-offer comparison, and preparation of commercial documents while preserving human approval and trade-compliance boundaries.
 
-### Medium
-
-Create and adopt repositories, evolve shared engineering standards safely, and recover agent work from repository-owned state with one canonical writer, serialized refreshes, atomic claims, and fail-closed relationship checks.
-
-### Technical differentiator
-
-Unlike a file-copy template or external agent manager, Bootstrap preserves destination ownership. Its Pending Work index lives in one GitHub Issue, is rebuilt by one destination-owned workflow, and is read—not written—by agents. Serialized refreshes and atomic Git ref claims coordinate concurrent work; ambiguous or incomplete evidence fails closed. The snapshot is eventually consistent, not a transactional event log. The complete writer, refresh, claim, and recovery contract is documented in [Pending Work Recovery and Auto-merge Lifecycle](architecture/pending-work-recovery.md). Separately, versioned template updates use explicit ownership, immutable provenance, drift detection, preview/apply binding, and reviewed pull requests.
+**Technical differentiator to validate:** Traceable source correspondence, company policy, offer comparisons, and approval states may reduce context loss across trade workflows. This remains a hypothesis until validated with exporters/importers and measurable pilot evidence.
 
 ## Evidence required for stronger claims
 
-Before claiming broad adoption, measurable productivity gains, production-grade compatibility across all agent hosts, or complete end-to-end Gateway operation, publish corresponding evidence. Tests establish deterministic behavior for covered cases; live adopter evidence requires authorized destination runs, reviewed pull requests, exact-head verification, and destination read-back.
+Do not claim transaction execution, compliance screening accuracy, commercial-document validity, customer adoption, or negotiation uplift without corresponding evidence. Permissioned multilingual evaluation, authoritative policy sources, qualified compliance review, security controls, and auditable human approvals are prerequisites.
